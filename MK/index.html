@@ -273,7 +273,7 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
 
   const params = new URLSearchParams(window.location.search);
   const requestedCode = (params.get('code') || 'MK966934').trim();
-  const couponCode = (/^[A-Z0-9_-]{4,32}$/.test(requestedCode) || /^PROD_CODE:[A-Z0-9_-]+\\|VALUE:[0-9]+$/.test(requestedCode)) ? requestedCode : 'MK966934';
+  const couponCode = requestedCode.length > 0 && requestedCode.length <= 2000 ? requestedCode : 'MK966934';
   document.getElementById('code').textContent = couponCode;
   const qrImage = document.getElementById('qr');
   qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=' + encodeURIComponent(couponCode);
