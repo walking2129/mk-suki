@@ -11,3 +11,5 @@ Storage buckets: `product-images` (public), `payment-slips` (private).
 Edge Functions: `create-store-order`, `upload-payment-slip`.
 
 Do not add service-role credentials to this folder. Only the publishable key belongs in `config.js`.
+
+Last storefront update: category filters, stock-limited cart, voucher details and redemption terms are included.
