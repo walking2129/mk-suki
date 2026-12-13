@@ -82,11 +82,14 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
     object-fit:contain; background:#fff; image-rendering:pixelated;
   }
   #code {
-    position:absolute; left:0; right:0; top:97.2vw;
+    position:absolute; left:3%; width:94%; top:97.2vw;
     text-align:center; color:#000; font-weight:800;
-    font-size:clamp(33px,6.9vw,53px);
-    line-height:1; letter-spacing:0.6px;
+    font-size:clamp(16px,5.8vw,42px);
+    line-height:1.12; letter-spacing:0.25px;
     font-variant-numeric:tabular-nums;
+    white-space:normal; overflow-wrap:anywhere; word-break:normal;
+    display:flex; align-items:center; justify-content:center;
+    min-height:1.12em;
   }
   /* Timer area — centered exactly on the coupon, like the Swensen's version. */
   /* Timer group is centered to the PINK BOX itself, not the whole page.
