@@ -268,7 +268,14 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
     window.addEventListener(evt, enterFullscreenOnce, {once:true, passive:true});
   });
 
-  const COUPON_KEY = 'mk_evoucher_used_v1';
+  const params = new URLSearchParams(window.location.search);
+  const requestedCode = (params.get('code') || 'MK966934').toUpperCase();
+  const couponCode = /^[A-Z0-9_-]{4,32}$/.test(requestedCode) ? requestedCode : 'MK966934';
+  document.getElementById('code').textContent = couponCode;
+  const qrImage = document.getElementById('qr');
+  qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=' + encodeURIComponent(couponCode);
+  qrImage.alt = 'QR Code ' + couponCode;
+  const COUPON_KEY = 'mk_evoucher_used_v1_' + couponCode;
   const COUPON_DURATION_SEC = 2 * 60 * 60;
 
   let dragging = false, opened = false, used = false;
