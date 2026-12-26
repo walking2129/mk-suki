@@ -148,6 +148,33 @@ The current QR payload is KOI000001. Replace the payload and QR image together f
     background:#111;
   }
 
+  /* MK master-template swipe instruction and expiry panel, with editable text. */
+  #page1-info {
+    position:absolute;
+    left:0; top:108vw; width:100%;
+    padding:0 6.5vw 24px;
+    display:flex; flex-direction:column; align-items:center;
+    gap:clamp(14px,3.5vw,24px);
+    z-index:8; pointer-events:none;
+    color:#222; text-align:center;
+    font-family:Arial,"Noto Sans Thai",sans-serif;
+  }
+  #swipe-instruction {
+    width:100%; min-height:21vw; max-height:150px;
+    border-radius:999px; background:#ededed;
+    display:flex; align-items:center; justify-content:center;
+    font-size:clamp(20px,5.4vw,30px); font-weight:800;
+    padding:12px 18px;
+  }
+  #countdown-note {
+    font-size:clamp(16px,4.1vw,23px);
+    color:#777; line-height:1.35;
+  }
+  #expiry-date {
+    font-size:clamp(19px,4.8vw,27px);
+    font-weight:800; line-height:1.4;
+  }
+
   #page1 { isolation:isolate; }
 
 </style>
@@ -158,8 +185,13 @@ The current QR payload is KOI000001. Replace the payload and QR image together f
 <div id="app">
   <section id="page1" class="screen">
     <img class="bg" src="./koi-source.webp" alt="KOI Thé คูปองส่วนลดท้ายใบเสร็จ">
+    <div id="page1-info" aria-label="รายละเอียดการใช้คูปอง">
+      <div id="swipe-instruction">ปัดขวาเพื่อใช้คูปอง</div>
+      <div id="countdown-note">เมื่อกดใช้เวลาจะนับถอยหลัง</div>
+      <div id="expiry-date">วันหมดอายุ: 31 ธันวาคม 2569</div>
+    </div>
 
-    <div id="arrow" aria-label="ลากลูกศรไปทางขวาเพื่อเปิดคูปอง KOI Thé">
+    <div id="arrow" aria-label="ปัดลูกศรไปทางขวาเพื่อเปิดคูปอง KOI Thé">
       <span aria-hidden="true">
         <svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
           <path d="M10 27H41 M29 15L42 27L29 39" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
