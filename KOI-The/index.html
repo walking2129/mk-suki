@@ -157,7 +157,7 @@ The current QR payload is KOI000001. Replace the payload and QR image together f
 <body>
 <div id="app">
   <section id="page1" class="screen">
-    <img class="bg" data-koi-art alt="KOI Thé คูปองส่วนลดท้ายใบเสร็จ">
+    <img class="bg" src="./koi-source.webp" alt="KOI Thé คูปองส่วนลดท้ายใบเสร็จ">
 
     <div id="arrow" aria-label="ลากลูกศรไปทางขวาเพื่อเปิดคูปอง KOI Thé">
       <span aria-hidden="true">
@@ -171,7 +171,7 @@ The current QR payload is KOI000001. Replace the payload and QR image together f
   <section id="page2" class="screen hidden">
     <div id="page2wrap">
       <div id="couponCanvas">
-        <img id="page2art" class="bg" data-koi-art alt="KOI Thé คูปองส่วนลดท้ายใบเสร็จ">
+        <img id="page2art" class="bg" src="./koi-source.webp" alt="KOI Thé คูปองส่วนลดท้ายใบเสร็จ">
         <img id="qr" alt="QR Code">
         <div id="code">KOI000001</div>
         <div id="timer-group">
@@ -222,9 +222,6 @@ The current QR payload is KOI000001. Replace the payload and QR image together f
   ['pointerdown','touchstart'].forEach(evt => {
     window.addEventListener(evt, enterFullscreenOnce, {once:true, passive:true});
   });
-
-  const KOI_ARTWORK = 'data:image/webp;base64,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';
-  document.querySelectorAll('[data-koi-art]').forEach(img => { img.src = KOI_ARTWORK; });
 
   const params = new URLSearchParams(window.location.search);
   const requestedCode = (params.get('code') || 'KOI000001').trim();
