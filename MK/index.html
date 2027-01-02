@@ -205,6 +205,18 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
     user-select:none; -webkit-user-drag:none;
     clip-path:inset(29.3% 0 0 0);
   }
+
+  /* Expiry date overlay: retain the original coupon artwork. */
+  #expiry-date-overlay {
+    position:absolute; z-index:5; left:8%; width:84%;
+    top:111.8vw; min-height:5.4vw;
+    display:flex; align-items:center; justify-content:center;
+    background:#fff; color:#222;
+    font-family:Arial,"Noto Sans Thai",sans-serif;
+    font-size:clamp(18px,3.9vw,32px); font-weight:800;
+    line-height:1.2; white-space:nowrap; text-align:center;
+    pointer-events:none;
+  }
   #arrow { z-index:10; }
 
 </style>
@@ -226,7 +238,7 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
     </div>
   </section>
 
-  <section id="page2" class="screen hidden">
+    <div id="expiry-date-overlay">วันหมดอายุ: 27 กุมภาพันธ์ 2570</div>\n  <section id="page2" class="screen hidden">
     <div id="page2wrap">
       <div id="couponCanvas">
         <div id="artCrop">
