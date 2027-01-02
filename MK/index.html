@@ -195,7 +195,7 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
   }
 
   /* Reuse the original Teenoi instruction/date panel exactly; hide its branded header. */
-  #page1 { isolation:isolate; }
+  #page1 { isolation:isolate; position:relative; }
   #teenoi-instruction-panel {
     position:absolute;
     left:0; top:0;
@@ -206,12 +206,12 @@ The current QR payload is MK966934. Replace the payload and QR image together fo
     clip-path:inset(29.3% 0 0 0);
   }
 
-  /* Expiry date overlay: retain the original coupon artwork. */
+  /* Replace the expiry date in the original panel position on page 1 only. */
   #expiry-date-overlay {
-    position:absolute; z-index:5; left:8%; width:84%;
-    top:111.8vw; min-height:5.4vw;
+    position:absolute; z-index:5; left:7%; width:86%;
+    top:116.5vw; height:8vw; min-height:48px;
     display:flex; align-items:center; justify-content:center;
-    background:#fff; color:#222;
+    box-sizing:border-box; background:#fff; color:#222;
     font-family:Arial,"Noto Sans Thai",sans-serif;
     font-size:clamp(18px,3.9vw,32px); font-weight:800;
     line-height:1.2; white-space:nowrap; text-align:center;
